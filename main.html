@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Виды спорта</title>
+	<link rel="stylesheet" href="site.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+		font-family: 'Trebuchet MS', sans-serif;
+		background: linear-gradient(to right, #1e3c72, #2a5298);
+		color: white;
+		padding: 20px;
+		}
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 42px;
+            animation: titleAnim 2s ease;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .sport-card {
+            width: 80%;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(8px);
+            padding: 25px;
+            border-radius: 20px;
+            transition: 0.4s;
+            animation: cardShow 1s ease forwards;
+            overflow: hidden;
+        }
+
+        .sport-card:hover {
+            transform: scale(1.02);
+            background: rgba(255,255,255,0.2);
+            box-shadow: 0 0 20px rgba(255,255,255,0.3);
+        }
+
+        .sport-card h2 {
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+
+        .sport-card p {
+            line-height: 1.6;
+        }
+
+        /* Скрытое меню */
+        .gallery {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.7s ease;
+            margin-top: 15px;
+        }
+
+        .sport-card:hover .gallery {
+            max-height: 500px;
+        }
+
+        .gallery-images {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .gallery-images img {
+            width: 250px;
+            border-radius: 15px;
+            border: 3px solid white;
+            transition: 0.3s;
+        }
+
+        .gallery-images img:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes cardShow {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes titleAnim {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .images-section {
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .images-section h2 {
+            margin-bottom: 20px;
+        }
+
+        .images {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .images img {
+            width: 400px;
+            border-radius: 15px;
+            border: 3px solid white;
+        }
+
+        .caption {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Виды спорта</h1>
+
+    <div class="container">
+
+        <!-- Панель Футбол -->
+        <div class="sport-card">
+            <h2>⚽ Футбол</h2>
+
+            <p>
+			Футбол — один из самых популярных видов спорта в мире.
+            В игре участвуют две команды по 11 человек.
+            Главная цель — забить мяч в ворота соперника.
+            </p>
+
+            <div class="gallery">
+                <div class="gallery-images">
+                    <img src="football1.jpg" alt="Футбол">
+                    <img src="football2.jpg" alt="Футбол">
+                </div>
+            </div>
+        </div>
+
+        <!-- Панель Баскетбол -->
+        <div class="sport-card">
+            <h2>🏀 Баскетбол</h2>
+            <p>
+            Баскетбол — командная игра с мячом, где игроки стараются
+            забросить мяч в корзину соперника. Игра развивает
+            скорость, реакцию и координацию.
+            </p>
+            <div class="gallery">
+                <div class="gallery-images">
+                    <img src="basket1.jpg" alt="Баскетбол">
+                    <img src="basket2.jpg" alt="Баскетбол">
+                </div>
+            </div>
+        </div>
+
+        <!-- Панель Плавание -->
+        <div class="sport-card">
+            <h2>🏊 Плавание</h2>
+            <p>
+            Плавание - водный вид спорта, который укрепляет мышцы
+            и улучшает работу сердца. Существует несколько стилей
+            плавания: кроль, брасс, баттерфляй и другие.
+            </p>
+            <div class="gallery">
+                <div class="gallery-images">
+                    <img src="swim1.jpg" alt="Плавание">
+                    <img src="swim2.jpg" alt="Плавание">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Сравнение старого сайта и обновленного -->
+    <div class="images-section">
+        <h2>Сравнение версий сайта</h2>
+        <div class="images">
+            <div>
+                <img src="old-version.jpg" alt="Старый сайт">
+                <div class="caption">
+                    Первоначальный вид сайта
+                </div>
+            </div>
+            <div>
+                <img src="new-version.jpg" alt="Новый сайт">
+                <div class="caption">
+                    Обновлённый вид сайта
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
